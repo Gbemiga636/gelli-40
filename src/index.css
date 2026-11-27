@@ -15,6 +15,7 @@
   --color-gold-soft: #e8ecf2;
   --color-gold-deep: #5a6574;
   --font-display: "Cinzel", ui-serif, Georgia, serif;
+  --font-hero: "Bodoni Moda", ui-serif, Georgia, serif;
   --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
   --font-script: "Great Vibes", cursive;
 }
@@ -83,6 +84,92 @@
     color: transparent;
     animation: foil-sheen 8s ease-in-out infinite;
     filter: drop-shadow(0 10px 18px rgba(40, 52, 70, 0.28));
+  }
+
+  .chrome-3d {
+    isolation: isolate;
+  }
+
+  .chrome-3d-depth,
+  .chrome-3d-mid,
+  .chrome-3d-face {
+    display: block;
+  }
+
+  .chrome-3d-depth {
+    position: absolute;
+    inset: 0;
+    color: #3a4554;
+    transform: translate3d(0.045em, 0.085em, 0);
+    opacity: 0.55;
+    filter: blur(0.4px);
+  }
+
+  .chrome-3d-mid {
+    position: absolute;
+    inset: 0;
+    color: #6d7a8b;
+    transform: translate3d(0.02em, 0.038em, 0);
+    text-shadow:
+      0 1px 0 #5a6778,
+      0 2px 0 #4f5b6b,
+      0 3px 0 #455060;
+  }
+
+  .chrome-3d-face {
+    background-image: linear-gradient(
+      165deg,
+      #ffffff 0%,
+      #f3f6fa 10%,
+      #b7c1ce 26%,
+      #ffffff 42%,
+      #8e9aab 58%,
+      #e7ecf2 74%,
+      #5c697a 100%
+    );
+    background-size: 180% 180%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: foil-sheen 7.5s ease-in-out infinite;
+    filter: drop-shadow(0 14px 22px rgba(40, 55, 75, 0.32));
+  }
+
+  .chrome-caret {
+    background: linear-gradient(180deg, #f8fafc, #7a8696);
+    box-shadow: 0 0 10px rgba(180, 195, 215, 0.85);
+    animation: caret-blink 0.9s steps(1) infinite;
+  }
+
+  .chrome-title {
+    background-image: linear-gradient(
+      115deg,
+      #5a6574 0%,
+      #dfe5ed 28%,
+      #8a95a5 48%,
+      #ffffff 62%,
+      #6b7685 100%
+    );
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: foil-sheen 9s ease-in-out infinite;
+  }
+
+  .invite-sheen {
+    background: linear-gradient(
+      105deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.35) 42%,
+      transparent 70%
+    );
+    filter: blur(18px);
+    animation: invite-sheen 7s ease-in-out infinite;
+  }
+
+  .btn-sheen {
+    animation: btn-sheen 3.8s ease-in-out infinite;
   }
 
   .preserve-3d {
@@ -166,6 +253,39 @@
   }
 }
 
+@keyframes caret-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes invite-sheen {
+  0%,
+  100% {
+    transform: translate3d(-8%, 0, 0) rotate(-6deg);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translate3d(8%, 2%, 0) rotate(-6deg);
+    opacity: 0.7;
+  }
+}
+
+@keyframes btn-sheen {
+  0%,
+  40% {
+    transform: translate3d(-140%, 0, 0);
+  }
+  100% {
+    transform: translate3d(320%, 0, 0);
+  }
+}
+
 .breathe {
   animation: breathe 3.8s ease-in-out infinite;
 }
@@ -205,6 +325,11 @@
 @media (prefers-reduced-motion: reduce) {
   .foil,
   .silver-foil,
+  .chrome-3d-face,
+  .chrome-title,
+  .chrome-caret,
+  .invite-sheen,
+  .btn-sheen,
   .breathe,
   .pulse-ring,
   .wave-a,

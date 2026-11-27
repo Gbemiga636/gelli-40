@@ -40,9 +40,11 @@ function WaveLayer({
 export function Atmosphere() {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      <div className="absolute inset-0 bg-[linear-gradient(180deg,#eef3f7_0%,#f5f7fa_28%,#e4e9f0_58%,#d5e4ec_100%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_20%,rgba(255,255,255,0.8),transparent_55%)]" />
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_80%,rgba(150,170,190,0.32),transparent_58%)]" />
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,#e8eef5_0%,#f4f7fa_26%,#e2e8f0_58%,#cdd9e6_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_18%,rgba(255,255,255,0.92),transparent_52%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_55%,rgba(255,255,255,0.28),transparent_48%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_88%,rgba(130,155,180,0.38),transparent_58%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,transparent_45%,rgba(70,90,115,0.12)_100%)]" />
 
       <div className="absolute inset-0 opacity-90">
         <WaveLayer
