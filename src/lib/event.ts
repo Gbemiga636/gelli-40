@@ -1,29 +1,25 @@
 /**
- * GELLI 40 — single source of truth for invitation copy and assets.
- * Fill in date / time / venue / location when confirmed. Leave as null until then.
+ * GELLI 40 — single source of truth for Save-the-Date copy and assets.
  */
 export const event = {
   title: "GELLI 40",
   logo: "/images/logo-gelli40.png",
-  logoMark: "/images/logo-mark.png",
+  logoMark: "/images/logo-gelli40.png",
 
   introMessage: "A SPECIAL CELEBRATION AWAITS",
   tapLabel: "TAP TO OPEN",
 
-  sectionLabel: "YOU ARE INVITED TO CELEBRATE",
+  sectionLabel: "SAVE THE DATE",
   headline: "GELLI 40",
-  supporting:
-    "FORTY YEARS OF GRACE. A LIFETIME OF BEAUTIFUL MEMORIES.",
+  supporting: "Forty years of grace",
   announcement: "SAVE THE DATE",
 
-  /** Set when confirmed — keep null to hide the row on the invitation. */
-  date: null as string | null,
+  date: "March 20th, 2027",
   time: null as string | null,
-  venue: null as string | null,
-  location: null as string | null,
+  venue: "Allen Park",
+  location: "Michigan",
 
-  closing:
-    "An extraordinary celebration awaits. We look forward to sharing this beautiful milestone with you.",
+  closing: "An extraordinary celebration awaits.",
 
   music: {
     src: "/audio/celestial.m4a",

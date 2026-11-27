@@ -1,5 +1,15 @@
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Experience } from "./components/Experience";
+import { AdminPage } from "./pages/AdminPage";
 
 export default function App() {
-  return <Experience />;
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Experience />} />
+        <Route path="/admin" element={<AdminPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
+  );
 }
