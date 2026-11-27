@@ -246,12 +246,12 @@ export function Invitation({
           </div>
 
           <motion.p
-            className="mt-[clamp(2px,0.5dvh,8px)] font-display text-[clamp(1.05rem,2.8dvh,1.55rem)] font-semibold uppercase tracking-[0.42em] text-ink"
-            initial={{ opacity: 0, letterSpacing: "0.55em" }}
+            className="mt-[clamp(6px,1dvh,12px)] font-display text-[clamp(1.25rem,3.2dvh,1.85rem)] font-bold uppercase tracking-[0.34em]"
+            initial={{ opacity: 0, letterSpacing: "0.5em" }}
             animate={
               live
-                ? { opacity: 1, letterSpacing: "0.42em" }
-                : { opacity: 0, letterSpacing: "0.55em" }
+                ? { opacity: 1, letterSpacing: "0.34em" }
+                : { opacity: 0, letterSpacing: "0.5em" }
             }
             transition={{ duration: 0.9, delay: 0.05, ease }}
           >
