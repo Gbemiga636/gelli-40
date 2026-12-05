@@ -22,10 +22,10 @@ export const event = {
   closing: "An extraordinary celebration awaits.",
 
   music: {
-    src: "/audio/celestial.m4a",
-    title: "Celestial",
-    credit: "Music: Celestial by Scott Buckley (CC BY 4.0)",
-    attributionUrl: "https://www.scottbuckley.com.au/library/celestial/",
+    src: "/audio/its-like-that.m4a",
+    title: "It's Like That",
+    credit: "Music: It's Like That — Mariah Carey, Jermaine Dupri, Fatman Scoop",
+    attributionUrl: "https://youtu.be/0aZnIrhNVtQ",
   },
 } as const;
 

@@ -123,14 +123,14 @@ export function Entrance({
 
   const begin = () => {
     if (!idle) return;
-    void startMusic(5);
+    void startMusic(3.2);
     setStage("pulse");
     later(() => setStage("part"), 900 * k);
     later(() => setStage("open"), 1700 * k);
     later(() => {
       setStage("flood");
       onReveal();
-      settleMusic(2.4);
+      settleMusic(2.2);
     }, 4200 * k);
     later(onDone, 6400 * k);
   };

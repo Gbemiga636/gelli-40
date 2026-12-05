@@ -38,31 +38,32 @@ const wire = async () => {
 };
 
 /** Fade in over `seconds` after the visitor's first tap. */
-export const startMusic = async (seconds = 4) => {
+export const startMusic = async (seconds = 3.2) => {
   if (started) return;
   started = true;
   try {
     await wire();
     const a = ensure();
-    a.currentTime = 0;
+    // Start just into the call-in so the beat meets the door pulse
+    a.currentTime = 2.4;
     await a.play();
     if (!gain || !ctx) return;
     const now = ctx.currentTime;
     gain.gain.cancelScheduledValues(now);
     gain.gain.setValueAtTime(muted ? 0 : 0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(muted ? 0.0001 : 0.72, now + seconds);
+    gain.gain.exponentialRampToValueAtTime(muted ? 0.0001 : 0.8, now + seconds);
   } catch {
     started = false;
   }
 };
 
 /** Soften volume once the invitation is revealed. */
-export const settleMusic = (seconds = 2.4) => {
+export const settleMusic = (seconds = 2.2) => {
   if (!gain || !ctx || muted) return;
   const now = ctx.currentTime;
   gain.gain.cancelScheduledValues(now);
   gain.gain.setValueAtTime(Math.max(gain.gain.value, 0.0001), now);
-  gain.gain.exponentialRampToValueAtTime(0.38, now + seconds);
+  gain.gain.exponentialRampToValueAtTime(0.46, now + seconds);
 };
 
 export const toggleMute = () => {
@@ -71,7 +72,7 @@ export const toggleMute = () => {
     const now = ctx.currentTime;
     gain.gain.cancelScheduledValues(now);
     gain.gain.setValueAtTime(Math.max(gain.gain.value, 0.0001), now);
-    gain.gain.exponentialRampToValueAtTime(muted ? 0.0001 : 0.38, now + 0.35);
+    gain.gain.exponentialRampToValueAtTime(muted ? 0.0001 : 0.46, now + 0.35);
   }
   listeners.forEach((fn) => fn(muted));
   return muted;

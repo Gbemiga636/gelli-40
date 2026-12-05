@@ -15,6 +15,10 @@ dist-ssr
 .env.*
 !.env.example
 
+# Local source uploads (web audio lives in public/audio)
+*SPOTISAVER*.mp3
+Mariah Carey*.mp3
+
 # Editor
 .vscode/*
 !.vscode/extensions.json
